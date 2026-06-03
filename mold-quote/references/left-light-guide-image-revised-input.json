@@ -1,0 +1,86 @@
+{
+  "quote": {
+    "customer": "待填写",
+    "project": "左导光条模具（按产品图片修正版）",
+    "quote_no": "MQ-2026-LDG-002",
+    "date": "2026-06-03",
+    "language": "zh"
+  },
+  "part": {
+    "name": "左导光条",
+    "material": "PMMA",
+    "size_mm": [408.0, 4.2, 66.0],
+    "weight_g": 9.0,
+    "annual_volume": "待确认",
+    "surface": "按图片为单一细长曲线导光条，具体光学面、抛光等级及外观验收标准待确认",
+    "drawing_revision": "/",
+    "tolerance": "关键尺寸、公差、光学面及装配要求待图纸确认"
+  },
+  "mold": {
+    "type": "injection",
+    "mold_size": "large",
+    "cavities": 2,
+    "steel": "S136",
+    "mold_base_weight_kg": 450,
+    "core_cavity_weight_kg": 160,
+    "copper_weight_kg": 15,
+    "heat_treatment_weight_kg": 160,
+    "heat_treatment_type": "vacuum_quenching",
+    "runner": "3点开放式热流道转牛角浇口",
+    "hot_runner_gates": 3,
+    "sliders": 0,
+    "lifters": 0,
+    "inserts": 4,
+    "hydraulic_cylinders": 0,
+    "expected_life_shots": 1000000,
+    "complexity": "complex",
+    "export_mold": false,
+    "lead_time_days": 45
+  },
+  "hours": {
+    "design": 45,
+    "cam": 30,
+    "cnc_rough": 50,
+    "cnc_finish": 70,
+    "edm": 20,
+    "wire_cut": 12,
+    "grinding": 20,
+    "polishing": 60,
+    "fitting": 60,
+    "inspection": 10
+  },
+  "wire_cut": {
+    "type": "middle",
+    "difficulty": "normal",
+    "perimeter_mm": 0,
+    "area_mm2": 0,
+    "round_holes": 0,
+    "knife_count": 0
+  },
+  "extras": {
+    "trial_hours": 8,
+    "trial_machine_tonnage": "250t",
+    "texture": false,
+    "pvd": {
+      "enabled": false,
+      "type": "regular",
+      "length_mm": 0,
+      "width_mm": 0,
+      "quantity": 0
+    },
+    "spare_parts_fee": 1800,
+    "sample_fee": 0,
+    "packing_fee": 1200,
+    "other_fee": 0
+  },
+  "assumptions": [
+    "本修正版根据产品图片判断：零件为单一细长弧形导光条，未见明显倒扣、滑块、复杂孔位或多段装配结构。",
+    "产品为PMMA左导光条，尺寸408.0×4.2×66.0mm，1出2；因长条PMMA存在变形、困气、抛光和光学面风险，复杂度按complex估算。",
+    "静模/动模钢料按S136软料30元/kg估算，热处理按真空淬火6.5元/kg另计；如实际要求S136硬料或升级级材料，价格需上调。",
+    "模架重量暂按450kg，型芯型腔及镶件钢料暂按160kg，铜料暂按15kg估算；实际重量以模具排位和BOM为准。",
+    "热流道/冷流道按3点开放式热流道转牛角浇口估算，热流道点数按3点计；若实际为冷流道转牛角且不采购热流道系统，价格可下调。",
+    "设计注塑机吨位为200T；因当前机台费率表无200T单价，试模按250T档500元/小时保守估算。",
+    "模具寿命按100万次，开模周期按客户给定45天估算。",
+    "不含产品量产注塑单价、运输费、第三方检测费、特殊光学检测治具及客户指定热流道品牌差价。"
+  ]
+}

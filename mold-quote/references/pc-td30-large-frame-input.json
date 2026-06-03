@@ -1,0 +1,97 @@
+{
+  "quote": {
+    "customer": "待填写",
+    "project": "图示PC+TD30框架件模具",
+    "quote_no": "MQ-2026-PCTD30-001",
+    "date": "2026-06-03",
+    "language": "zh"
+  },
+  "part": {
+    "name": "图示PC+TD30框架件",
+    "material": "PC+TD30",
+    "size_mm": [200.2, 223.3, 67.42],
+    "weight_g": 230.0,
+    "annual_volume": "待确认",
+    "surface": "未注明，按普通外观面估算",
+    "drawing_revision": "/",
+    "tolerance": "关键尺寸、装配位置、筋位变形、公差和外观验收标准待图纸确认"
+  },
+  "mold": {
+    "type": "injection",
+    "mold_size": "large",
+    "cavities": 1,
+    "steel_items": [
+      {
+        "name": "静模钢料",
+        "material": "S136",
+        "weight_kg": 120
+      },
+      {
+        "name": "动模钢料",
+        "material": "SKD61",
+        "weight_kg": 150
+      }
+    ],
+    "mold_base_weight_kg": 650,
+    "core_cavity_weight_kg": 270,
+    "copper_weight_kg": 20,
+    "heat_treatment_weight_kg": 270,
+    "heat_treatment_type": "vacuum_quenching",
+    "runner": "3点开放转牛角，按浇口加工结构估算，不按采购热流道系统计",
+    "hot_runner_gates": 0,
+    "sliders": 0,
+    "lifters": 0,
+    "inserts": 10,
+    "hydraulic_cylinders": 0,
+    "expected_life_shots": 1000000,
+    "complexity": "normal",
+    "export_mold": false,
+    "lead_time_days": 45
+  },
+  "hours": {
+    "design": 45,
+    "cam": 32,
+    "cnc_rough": 65,
+    "cnc_finish": 85,
+    "edm": 45,
+    "wire_cut": 16,
+    "grinding": 24,
+    "polishing": 45,
+    "fitting": 70,
+    "inspection": 10
+  },
+  "wire_cut": {
+    "type": "middle",
+    "difficulty": "normal",
+    "perimeter_mm": 0,
+    "area_mm2": 0,
+    "round_holes": 0,
+    "knife_count": 0
+  },
+  "extras": {
+    "trial_hours": 6,
+    "trial_machine_tonnage": "360t",
+    "trial_hourly_rate_override": 600,
+    "texture": false,
+    "pvd": {
+      "enabled": false,
+      "type": "regular",
+      "length_mm": 0,
+      "width_mm": 0,
+      "quantity": 0
+    },
+    "spare_parts_fee": 1500,
+    "sample_fee": 0,
+    "packing_fee": 1000,
+    "other_fee": 0
+  },
+  "assumptions": [
+    "本报价根据截图信息估算：产品为PC+TD30中大型框架/格栅类注塑件，尺寸200.2×223.3×67.42mm，单重230g，1出1。",
+    "截图未提供完整2D/3D图纸、内部倒扣、筋位厚度和关键公差，暂按无滑块、无斜顶、无油缸估算。",
+    "静模钢料按S136软料30元/kg估算，动模钢料按SKD61（天工）31元/kg估算，热处理按真空淬火6.5元/kg另计。",
+    "3点开放转牛角按浇口结构和加工工时处理，未按采购热流道系统计费。",
+    "设计注塑机吨位360T；因当前正式费率表无360T单价，本单试模暂按600元/小时估算。",
+    "模具寿命按100万次，开模周期按45天估算。",
+    "若产品存在倒扣滑块、螺纹强脱、高镜面、尺寸高精配合、客户指定特殊钢料或实际需要采购热流道系统，价格需重新上调。"
+  ]
+}

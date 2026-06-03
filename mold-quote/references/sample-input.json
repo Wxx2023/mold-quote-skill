@@ -1,0 +1,84 @@
+{
+  "quote": {
+    "customer": "客户名称",
+    "project": "塑胶外壳模具",
+    "quote_no": "MQ-2026-001",
+    "date": "2026-06-03",
+    "language": "zh"
+  },
+  "part": {
+    "name": "上盖",
+    "material": "ABS",
+    "size_mm": [180, 95, 42],
+    "weight_g": 68,
+    "annual_volume": 50000,
+    "surface": "外观面VDI 24，内侧普通省模",
+    "drawing_revision": "Rev.A",
+    "tolerance": "一般公差按图纸，关键尺寸待确认"
+  },
+  "mold": {
+    "type": "injection",
+    "mold_size": "medium",
+    "cavities": 1,
+    "steel": "718h",
+    "mold_base_weight_kg": 280,
+    "core_cavity_weight_kg": 85,
+    "copper_weight_kg": 12,
+    "heat_treatment_weight_kg": 85,
+    "heat_treatment_type": "vacuum_quenching",
+    "runner": "cold",
+    "hot_runner_gates": 0,
+    "sliders": 2,
+    "lifters": 1,
+    "inserts": 4,
+    "hydraulic_cylinders": 0,
+    "expected_life_shots": 300000,
+    "complexity": "normal",
+    "export_mold": false
+  },
+  "hours": {
+    "design": 32,
+    "cam": 18,
+    "cnc_rough": 35,
+    "cnc_finish": 40,
+    "edm": 32,
+    "wire_cut": 10,
+    "grinding": 12,
+    "polishing": 28,
+    "fitting": 55,
+    "inspection": 8
+  },
+  "wire_cut": {
+    "type": "middle",
+    "difficulty": "normal",
+    "perimeter_mm": 0,
+    "area_mm2": 0,
+    "round_holes": 0,
+    "knife_count": 0
+  },
+  "extras": {
+    "trial_hours": 4,
+    "trial_machine_tonnage": "120t",
+    "texture": true,
+    "pvd": {
+      "enabled": false,
+      "type": "regular",
+      "length_mm": 0,
+      "width_mm": 0,
+      "quantity": 0
+    },
+    "spare_parts_fee": 1200,
+    "sample_fee": 0,
+    "packing_fee": 800,
+    "other_fee": 0
+  },
+  "assumptions": [
+    "报价基于客户提供的2D/3D资料，最终价格以DFM确认后为准。",
+    "材料价格按本厂成本表估算；S136硬料（抚顺）按36.5元/kg+加工费18元/kg计入。",
+    "CNC粗加工按35元/小时，精加工按60元/小时；若按面积/周长报价，需补充实际加工面积和周长。",
+    "线切割默认按中丝30元/小时估算，复杂孔位、刀数多或难度高时按倍数调整。",
+    "PVD常规按长×宽×0.03元/件，高精按长×宽×0.05元/件，小件最低15元/件。",
+    "不含产品注塑单价、量产治具、第三方检测及运输费用。",
+    "若产品结构、材料、外观等级或模具寿命要求变更，报价需重新评估。"
+  ]
+}

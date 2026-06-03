@@ -1,0 +1,7 @@
+interface:
+  display_name: "模具报价"
+  short_description: "按工厂规则生成模具报价单和成本明细"
+  default_prompt: "Use $mold-quote to prepare a mold quotation from customer part data and factory pricing rules."
+
+policy:
+  allow_implicit_invocation: true

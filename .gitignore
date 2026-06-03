@@ -1,0 +1,3 @@
+mold-quote/quote-*.md
+__pycache__/
+*.pyc
