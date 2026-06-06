@@ -24,18 +24,18 @@
       {
         "name": "静模钢料",
         "material": "S136",
-        "weight_kg": 120
+        "weight_kg": 180
       },
       {
         "name": "动模钢料",
         "material": "SKD61",
-        "weight_kg": 150
+        "weight_kg": 220
       }
     ],
-    "mold_base_weight_kg": 650,
-    "core_cavity_weight_kg": 270,
-    "copper_weight_kg": 20,
-    "heat_treatment_weight_kg": 270,
+    "mold_base_weight_kg": 900,
+    "core_cavity_weight_kg": 400,
+    "copper_weight_kg": 35,
+    "heat_treatment_weight_kg": 400,
     "heat_treatment_type": "vacuum_quenching",
     "runner": "3点开放转牛角，按浇口加工结构估算，不按采购热流道系统计",
     "hot_runner_gates": 0,
@@ -44,21 +44,21 @@
     "inserts": 10,
     "hydraulic_cylinders": 0,
     "expected_life_shots": 1000000,
-    "complexity": "normal",
+    "complexity": "complex",
     "export_mold": false,
     "lead_time_days": 45
   },
   "hours": {
-    "design": 45,
-    "cam": 32,
-    "cnc_rough": 65,
-    "cnc_finish": 85,
-    "edm": 45,
-    "wire_cut": 16,
-    "grinding": 24,
-    "polishing": 45,
-    "fitting": 70,
-    "inspection": 10
+    "design": 60,
+    "cam": 45,
+    "cnc_rough": 95,
+    "cnc_finish": 125,
+    "edm": 70,
+    "wire_cut": 24,
+    "grinding": 36,
+    "polishing": 60,
+    "fitting": 90,
+    "inspection": 14
   },
   "wire_cut": {
     "type": "middle",
@@ -69,7 +69,7 @@
     "knife_count": 0
   },
   "extras": {
-    "trial_hours": 6,
+    "trial_hours": 8,
     "trial_machine_tonnage": "360t",
     "trial_hourly_rate_override": 600,
     "texture": false,
@@ -86,10 +86,11 @@
     "other_fee": 0
   },
   "assumptions": [
-    "本报价根据截图信息估算：产品为PC+TD30中大型框架/格栅类注塑件，尺寸200.2×223.3×67.42mm，单重230g，1出1。",
+    "本文件按历史报价125000元未税校准：产品为PC+TD30中大型框架/格栅类注塑件，尺寸200.2×223.3×67.42mm，单重230g，1出1。",
     "截图未提供完整2D/3D图纸、内部倒扣、筋位厚度和关键公差，暂按无滑块、无斜顶、无油缸估算。",
     "静模钢料按S136软料30元/kg估算，动模钢料按SKD61（天工）31元/kg估算，热处理按真空淬火6.5元/kg另计。",
     "3点开放转牛角按浇口结构和加工工时处理，未按采购热流道系统计费。",
+    "PC+TD30大框架件按360T机台、大模架、深筋/框架变形风险和较高精加工/配模工时校准；复杂度按complex处理。",
     "设计注塑机吨位360T；因当前正式费率表无360T单价，本单试模暂按600元/小时估算。",
     "模具寿命按100万次，开模周期按45天估算。",
     "若产品存在倒扣滑块、螺纹强脱、高镜面、尺寸高精配合、客户指定特殊钢料或实际需要采购热流道系统，价格需重新上调。"
