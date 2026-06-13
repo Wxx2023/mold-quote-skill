@@ -41,7 +41,7 @@ Use these factory defaults unless the user gives project-specific values:
 - Grinding: 50-60 RMB/hour; default 55 RMB/hour.
 - Fitting/assembly: 50-60 RMB/hour; default 55 RMB/hour.
 - Polishing: 60 RMB/hour; consider polishing area and per-part requirement.
-- Trial/injection machine configured cost rates: 160T = 110 RMB/hour, 280T = 140 RMB/hour, 380T = 170 RMB/hour. Legacy default trial rates remain for unspecified tonnages: 90T = 300 RMB/hour, 120T = 400 RMB/hour, 250T = 500 RMB/hour.
+- Trial/injection machine configured cost rates: 90T = 110 RMB/hour, 120T = 110 RMB/hour, 160T = 110 RMB/hour, 250T = 140 RMB/hour, 280T = 140 RMB/hour, 380T = 170 RMB/hour.
 - Heat treatment: 6.5 RMB/kg.
 - Material costs are factory cost prices in `references/factory-pricing.json`: common steels, Fushun/Tiangong/Beizhong variants, German Groditz imports, aluminum plate, S136 hard material with 18 RMB/kg processing fee, and PVD process rates.
 - Do not treat open-to-submarine/open-to-horn gate descriptions as purchased hot runner points unless the user explicitly specifies a hot runner brand/system. See the left-light-guide calibration case in `references/pricing-guide.md`: PMMA light guide, 408.0 x 4.2 x 66.0 mm, 2 cavities, S136, 1,000,000-shot life, 45 days, actual quote 58,760 RMB tax-included.
