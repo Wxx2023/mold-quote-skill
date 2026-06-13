@@ -44,8 +44,10 @@
   "trial_machine_rates": {
     "90t": 300,
     "120t": 400,
-    "160t": 400,
+    "160t": 110,
     "250t": 500,
+    "280t": 140,
+    "380t": 170,
     "default_tonnage": "120t"
   },
   "heat_treatment": {
