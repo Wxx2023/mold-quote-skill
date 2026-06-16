@@ -10,6 +10,23 @@ from pathlib import Path
 from typing import Any
 
 
+REQUIRED_TOP_LEVEL = ("part", "mold", "hours", "extras")
+REQUIRED_PART_FIELDS = ("name", "material", "size_mm", "weight_g")
+REQUIRED_HOUR_FIELDS = (
+    "design",
+    "cam",
+    "cnc_rough",
+    "cnc_finish",
+    "edm",
+    "wire_cut",
+    "grinding",
+    "polishing",
+    "fitting",
+    "inspection",
+)
+VALID_MOLD_SIZES = {"small", "medium", "large"}
+
+
 def money(value: float, currency: str) -> str:
     return f"{currency} {value:,.2f}"
 
@@ -17,6 +34,94 @@ def money(value: float, currency: str) -> str:
 def load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def normalized_tonnage(value: Any) -> str:
+    return str(value).strip().lower().replace(" ", "")
+
+
+def require_mapping(value: Any, path: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} must be an object.")
+    return value
+
+
+def require_fields(mapping: dict[str, Any], fields: tuple[str, ...], path: str) -> None:
+    missing = [field for field in fields if field not in mapping]
+    if missing:
+        raise ValueError(f"{path} is missing required field(s): {', '.join(missing)}.")
+
+
+def non_negative_number(mapping: dict[str, Any], key: str, path: str) -> float:
+    if key not in mapping:
+        raise ValueError(f"{path}.{key} is required.")
+    value = mapping[key]
+    if isinstance(value, bool):
+        raise ValueError(f"{path}.{key} must be a number, not a boolean.")
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{path}.{key} must be a number.") from exc
+    if number < 0:
+        raise ValueError(f"{path}.{key} must be non-negative.")
+    return number
+
+
+def validate_trial_machine(extras: dict[str, Any], pricing: dict[str, Any]) -> None:
+    machine_rates = pricing["trial_machine_rates"]
+    if extras.get("trial_hourly_rate_override") is not None:
+        non_negative_number(extras, "trial_hourly_rate_override", "extras")
+        return
+
+    tonnage = normalized_tonnage(extras.get("trial_machine_tonnage") or machine_rates["default_tonnage"])
+    if tonnage not in machine_rates:
+        known = ", ".join(sorted(key for key in machine_rates if key.endswith("t")))
+        raise ValueError(
+            f"Unknown trial_machine_tonnage '{tonnage}'. Add it to trial_machine_rates "
+            f"or set extras.trial_hourly_rate_override. Known tonnages: {known}."
+        )
+
+
+def validate_quote_input(data: dict[str, Any], pricing: dict[str, Any]) -> None:
+    require_fields(data, REQUIRED_TOP_LEVEL, "input")
+    part = require_mapping(data["part"], "part")
+    mold = require_mapping(data["mold"], "mold")
+    hours = require_mapping(data["hours"], "hours")
+    extras = require_mapping(data["extras"], "extras")
+
+    require_fields(part, REQUIRED_PART_FIELDS, "part")
+    require_fields(hours, REQUIRED_HOUR_FIELDS, "hours")
+    require_fields(mold, ("type", "mold_size", "cavities", "expected_life_shots", "complexity"), "mold")
+
+    if str(mold["mold_size"]) not in VALID_MOLD_SIZES:
+        raise ValueError(f"mold.mold_size must be one of: {', '.join(sorted(VALID_MOLD_SIZES))}.")
+    if str(mold["complexity"]) not in pricing["complexity_multipliers"]:
+        known = ", ".join(sorted(pricing["complexity_multipliers"]))
+        raise ValueError(f"mold.complexity must be one of: {known}.")
+
+    for key in ("weight_g",):
+        non_negative_number(part, key, "part")
+    for key in ("cavities", "expected_life_shots", "mold_base_weight_kg", "copper_weight_kg", "heat_treatment_weight_kg"):
+        non_negative_number(mold, key, "mold")
+    for key in REQUIRED_HOUR_FIELDS:
+        non_negative_number(hours, key, "hours")
+    non_negative_number(extras, "trial_hours", "extras")
+
+    steel_items = mold.get("steel_items") or []
+    if steel_items:
+        if not isinstance(steel_items, list):
+            raise ValueError("mold.steel_items must be a list.")
+        for index, item in enumerate(steel_items):
+            item = require_mapping(item, f"mold.steel_items[{index}]")
+            require_fields(item, ("material", "weight_kg"), f"mold.steel_items[{index}]")
+            material_rate_key(str(item["material"]), pricing)
+            non_negative_number(item, "weight_kg", f"mold.steel_items[{index}]")
+    else:
+        require_fields(mold, ("steel", "core_cavity_weight_kg"), "mold")
+        material_rate_key(str(mold["steel"]), pricing)
+        non_negative_number(mold, "core_cavity_weight_kg", "mold")
+
+    validate_trial_machine(extras, pricing)
 
 
 def pick_standard_parts(mold: dict[str, Any], pricing: dict[str, Any]) -> float:
@@ -99,12 +204,19 @@ def wire_cut_cost(hours: dict[str, Any], data: dict[str, Any], pricing: dict[str
     wire_cfg = pricing["wire_cut_rates"]
     wire_input = data.get("wire_cut", {})
     wire_type = wire_input.get("type") or wire_cfg.get("default_type", "middle")
-    rate_key = {
+    wire_type = str(wire_type).lower()
+    rate_keys = {
         "fast": "fast_wire_hourly_rate",
         "middle": "middle_wire_hourly_rate",
         "slow": "slow_wire_hourly_rate",
-    }.get(str(wire_type).lower(), "middle_wire_hourly_rate")
+    }
+    if wire_type not in rate_keys:
+        raise ValueError("wire_cut.type must be one of: fast, middle, slow.")
+    rate_key = rate_keys[wire_type]
     difficulty = str(wire_input.get("difficulty", "normal")).lower()
+    if difficulty not in wire_cfg["difficulty_multipliers"]:
+        known = ", ".join(sorted(wire_cfg["difficulty_multipliers"]))
+        raise ValueError(f"wire_cut.difficulty must be one of: {known}.")
     multiplier = float(wire_cfg["difficulty_multipliers"].get(difficulty, 1.0))
     return float(hours.get("wire_cut", 0)) * float(wire_cfg[rate_key]) * multiplier
 
@@ -113,8 +225,14 @@ def trial_cost(extras: dict[str, Any], pricing: dict[str, Any]) -> float:
     machine_rates = pricing["trial_machine_rates"]
     if extras.get("trial_hourly_rate_override") is not None:
         return float(extras.get("trial_hours", 0)) * float(extras["trial_hourly_rate_override"])
-    tonnage = str(extras.get("trial_machine_tonnage") or machine_rates["default_tonnage"]).lower()
-    rate = float(machine_rates.get(tonnage, machine_rates[machine_rates["default_tonnage"]]))
+    tonnage = normalized_tonnage(extras.get("trial_machine_tonnage") or machine_rates["default_tonnage"])
+    if tonnage not in machine_rates:
+        known = ", ".join(sorted(key for key in machine_rates if key.endswith("t")))
+        raise ValueError(
+            f"Unknown trial_machine_tonnage '{tonnage}'. Add it to trial_machine_rates "
+            f"or set extras.trial_hourly_rate_override. Known tonnages: {known}."
+        )
+    rate = float(machine_rates[tonnage])
     return float(extras.get("trial_hours", 0)) * rate
 
 
@@ -148,6 +266,7 @@ def surface_process_cost(extras: dict[str, Any], pricing: dict[str, Any]) -> flo
 
 
 def calculate(data: dict[str, Any], pricing: dict[str, Any]) -> dict[str, Any]:
+    validate_quote_input(data, pricing)
     mold = data["mold"]
     hours = data.get("hours", {})
     extras = data.get("extras", {})
@@ -249,6 +368,33 @@ def calculate(data: dict[str, Any], pricing: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def assert_calibration(data: dict[str, Any], calc: dict[str, Any]) -> None:
+    calibration = data.get("calibration")
+    if not calibration:
+        return
+
+    basis = str(calibration.get("basis", "total"))
+    field_by_basis = {
+        "subtotal": "subtotal",
+        "untaxed": "subtotal",
+        "total": "total",
+        "tax_included": "total",
+    }
+    if basis not in field_by_basis:
+        raise ValueError("calibration.basis must be subtotal, untaxed, total, or tax_included.")
+
+    target = float(calibration["target"])
+    actual = float(calc[field_by_basis[basis]])
+    tolerance_amount = float(calibration.get("tolerance_amount", 0))
+    tolerance_rate = float(calibration.get("tolerance_rate", 0))
+    tolerance = max(tolerance_amount, abs(target) * tolerance_rate)
+    if abs(actual - target) > tolerance:
+        raise ValueError(
+            f"Calibration mismatch for {field_by_basis[basis]}: actual {actual:.2f}, "
+            f"target {target:.2f}, tolerance {tolerance:.2f}."
+        )
+
+
 def lead_time(data: dict[str, Any], pricing: dict[str, Any]) -> str:
     mold = data["mold"]
     if mold.get("lead_time_text"):
@@ -293,6 +439,7 @@ def render_quote(data: dict[str, Any], pricing: dict[str, Any], calc: dict[str, 
         ("晒纹/表面处理", calc["texture_cost"]),
         ("PVD/附加工艺", calc["pvd_cost"]),
         ("备件/样品/包装/其他", calc["extra_cost"]),
+        ("直接成本", calc["direct_cost"]),
         ("复杂度调整后成本", calc["direct_cost"] * calc["complexity_multiplier"]),
         ("管理费", calc["management"]),
         ("利润", calc["margin"]),
@@ -368,6 +515,7 @@ def main() -> None:
     data = load_json(args.input)
     pricing = load_json(args.pricing)
     calc = calculate(data, pricing)
+    assert_calibration(data, calc)
     args.output.write_text(render_quote(data, pricing, calc), encoding="utf-8")
     print(f"Wrote {args.output}")
 
